@@ -1,7 +1,23 @@
-function ItemListContainer({texto}){
+import { useEffect, useState } from "react"
+import ItemList from "./ItemList"
+
+
+
+
+function ItemListContainer(){
+    const [Items, setItems] = useState([])
+
+    useEffect(()=>{
+        fetch("https://fakestoreapi.com/products")
+        .then(res=>res.json())
+        .then(res=>setItems(res))
+        
+
+    }, [])
     return(
 <>
-<h1>{texto}</h1>
+
+<ItemList items={Items}/>
 </>
     )
 }

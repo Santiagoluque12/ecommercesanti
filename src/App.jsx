@@ -1,18 +1,16 @@
-import Navbar from'./components/Navbar.jsx'
+import NavBar from'./components/Navbar.jsx' 
 import ItemListContainer from './components/ItemListContainer.jsx'
 import './App.css'
-import { BrowserRouter, Routes, Route } from "react-router";
-
-import { dividerClasses } from '@mui/material';
+import { BrowserRouter,Route,Routes } from 'react-router-dom' 
 
 
 function App() {
   return (
     <BrowserRouter>
-    <Navbar/>
+    <NavBar/>
     <Routes>
       <Route path='/' element={<ItemListContainer/>} />
-      <Route path="/item/" element={<div></div>}/>
+      <Route path="/category/:categoryName" element={<ItemListContainer/>}/>
       </Routes>
     </BrowserRouter>
   )

@@ -13,7 +13,7 @@ function ItemList ({items}){
         <Container className='mt-4'>
             <Row >
               {items.map(item=>(
-                <Col lg={3}>
+                <Col key={item.id} lg={3}>
         <Card className='mb-4'>
         <Card.Img variant="top" src={item.image} className='tamañoimg' />
         <Card.Body>

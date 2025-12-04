@@ -32,14 +32,14 @@ function CartDetail(
                             </Card.Text>
                         </div>
                     </Card.Body>
-                    <div className="botonesCarrito p-4 d-flex justify-content-between">
-                        <Button onClick={() => DisminuirItem(prod.id)} variant="danger" size="lg">
+                    <div className="w-100 w-md-auto">
+                        <Button onClick={() => DisminuirItem(prod.id)} variant="danger" className="w-100 w-md-auto mt-2">
                             Restar Productos
                         </Button>
-                        <Button onClick={() => EliminarItem(prod.id)} variant="dark" size="lg">
+                        <Button onClick={() => EliminarItem(prod.id)} variant="dark" className="w-100 w-md-auto mt-2">
                             Eliminar Productos
                         </Button>
-                        <Button onClick={() => AumentarItem(prod.id)} variant="primary" size="lg">
+                        <Button onClick={() => AumentarItem(prod.id)} variant="primary" className="w-100 w-md-auto mt-2">
                             Sumar Productos
                         </Button>
                     </div>

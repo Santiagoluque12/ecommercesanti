@@ -1,16 +1,143 @@
-# React + Vite
+# 🛒 Full AP -- E-Commerce de Periféricos y Componentes PC
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full AP es una aplicación web de e-commerce construida con **React**,
+diseñada para ofrecer una experiencia rápida, moderna y fácil de usar.\
+Permite navegar productos, ver detalles, agregarlos al carrito y
+gestionar compras.\
+El catálogo está enfocado en **periféricos y componentes de PC**.
 
-Currently, two official plugins are available:
+------------------------------------------------------------------------
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologías utilizadas
 
-## React Compiler
+-   **React** -- https://react.dev\
+-   **React Router** -- https://reactrouter.com\
+-   **React-Bootstrap** -- https://react-bootstrap.github.io\
+-   **Firebase**
+    -   Documentación general: https://firebase.google.com/docs\
+    -   Firestore: https://firebase.google.com/docs/firestore\
+    -   Storage: https://firebase.google.com/docs/storage\
+    -   Auth: https://firebase.google.com/docs/auth
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+------------------------------------------------------------------------
 
-## Expanding the ESLint configuration
+## 📁 Estructura del proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    /src
+     ├── components
+     │   ├── NavBar.jsx
+     │   ├── ItemList.jsx
+     │   ├── ItemDetail.jsx
+     │   ├── Card.jsx
+     │   ├── CardDetail.jsx
+     │   ├── CardContainer.jsx
+     │   ├── Item.jsx
+     │   └── CheckOutContainer.jsx
+     ├── context
+     │   ├── CartProvider.jsx
+     │   └── CartContext.jsx
+     ├── firebase
+     │   ├── config.js
+     │   └── bd.js
+     ├── App.jsx
+     └── main.jsx
+
+------------------------------------------------------------------------
+
+## 🧩 Funcionalidades principales
+
+### ✔️ Mostrar productos
+
+Productos obtenidos desde **Firebase Firestore** y listados con
+posibilidad de filtrar por categorías.
+
+### ✔️ Detalle de producto
+
+Vista completa del producto con descripción, precio, imagen y stock
+disponible.
+
+### ✔️ Agregar productos al carrito
+
+-   Manejado por **CartContext**\
+-   Actualización en tiempo real del total\
+-   Persistencia básica durante la sesión
+
+### ✔️ Carrito funcional
+
+-   Ver items agregados\
+-   Eliminar items\
+-   Vaciar carrito\
+-   Finalizar compra (mock o Firestore)
+
+------------------------------------------------------------------------
+
+## 🛠 Instalación y ejecución
+
+### 1. Clonar el repositorio
+
+``` bash
+git clone https://github.com/tuusuario/full-ap.git
+cd full-ap
+```
+
+### 2. Instalar dependencias
+
+``` bash
+npm install
+```
+
+### 3. Configurar Firebase
+
+Crear archivo `/src/firebase/config.js`:
+
+``` javascript
+import { initializeApp } from "firebase/app";
+import { getFirestore } from "firebase/firestore";
+
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_AUTH_DOMAIN",
+  projectId: "TU_PROJECT_ID",
+  storageBucket: "TU_BUCKET",
+  messagingSenderId: "TU_ID",
+  appId: "TU_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app);
+```
+
+### 4. Iniciar la aplicación
+
+``` bash
+npm run dev
+```
+
+------------------------------------------------------------------------
+
+## 🧮 Dependencias principales
+
+``` json
+{
+  "dependencies": {
+    "react": "^18.x",
+    "react-dom": "^18.x",
+    "react-router-dom": "^6.x",
+    "react-bootstrap": "^2.x",
+    "firebase": "^10.x"
+  }
+}
+```
+
+------------------------------------------------------------------------
+
+## 📄 Licencia
+
+Proyecto de uso libre. Modificá lo que necesites 💙
+
+------------------------------------------------------------------------
+
+## 👨‍💻 Autor
+
+**Full AP -- E-Commerce**\
+Creado por Santiago Luque

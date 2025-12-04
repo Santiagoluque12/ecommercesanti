@@ -1,5 +1,33 @@
-.boton{
+.boton {
   border-radius: 10px;
-  background-color: rgba(15, 15, 15, 0.349);
+  background-color: rgba(168, 166, 166, 0);
+  border: 1px solid;
+  margin-left: 10px;
+  
 }
 
+.carritoVacio {
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.imagenCart {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  margin-right: 1.5rem;
+  border: 2px solid #007bff5c;
+}
+
+body {
+  padding-top: 70px;
+}
+.form{
+  margin-top: 90px;
+  border: 1px solid rgba(0, 0, 0, 0.143);
+  border-radius: 30px;
+  padding: 60px;
+  
+}

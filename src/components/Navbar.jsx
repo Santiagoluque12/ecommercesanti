@@ -1,37 +1,33 @@
+import CardWidget from "./Card";
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-import CartWidget from './Card'; 
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
-function NavBar() {
+
+function NavBar({ categorias }) {
     return (
-        <Navbar expand="lg" className="bg-body-tertiary" data-bs-theme="dark" fixed="top">
-            <Container>
-                <Navbar.Brand as={Link} to="/" >Black Jack</Navbar.Brand>
-                <Navbar.Toggle aria-controls="basic-navbar-nav" />
-                <Navbar.Collapse id="basic-navbar-nav">
+        <Navbar className="bg-body-tertiary" bg='dark' data-bs-theme="dark" fixed='top'>
+            <Container >
+                <Navbar.Brand as={Link} to="/"><img src="https://static.vecteezy.com/system/resources/thumbnails/043/485/693/small/ap-letter-logo-design-template-elements-ap-letter-logo-design-vector.jpg" alt="FullAp" className="logo" />
+                </Navbar.Brand>
+                <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+                <Navbar.Collapse id="responsive-navbar-nav">
                     <Nav className="me-auto">
-                        <Nav.Link as={Link} to="/">Inicio</Nav.Link>
-                        <NavDropdown title="Categorias" id="basic-nav-dropdown">
-                            <NavDropdown.Item as={Link} to="/category/electronics">Electrónica</NavDropdown.Item>
-                            <NavDropdown.Item as={Link} to="/category/jewelery">
-                                Joyería
-                            </NavDropdown.Item>
-                            <NavDropdown.Item as={Link} to="/category/men's clothing">Ropa Hombre</NavDropdown.Item>
-                            <NavDropdown.Item as={Link} to="/category/women's clothing">Ropa Mujer</NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item as={Link} to="/">
-                                Todos los Productos
-                            </NavDropdown.Item>
+                        <NavDropdown title="Categorias" id="collapsible-nav-dropdown">
+                            {categorias.map(cat => (
+                                <NavDropdown.Item as={Link} to={`/categorias/${cat}`} key={cat}>
+                                    {cat}
+                                </NavDropdown.Item>
+                            ))}
                         </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
-                <CartWidget />
+                <CardWidget />
             </Container>
         </Navbar>
-    );
-}
+    )
 
+}
 export default NavBar;
